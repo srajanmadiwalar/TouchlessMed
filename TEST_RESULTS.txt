@@ -1,0 +1,24 @@
+TOUCHLESSMED COMPLETE PROJECT - VALIDATION SUMMARY
+
+PASSED
+- TypeScript project check: tsc -b
+- 8 synthetic gesture-controller scenarios:
+  1. Index finger -> NEXT_IMAGE
+  2. Index + middle -> PREVIOUS_IMAGE
+  3. Closed fist -> RESET
+  4. Pinch spread -> SET_ZOOM (zoom increases)
+  5. Pinch close -> SET_ZOOM (zoom decreases)
+  6. No Next/Previous actions while pinch mode owns the controller
+  7. Open palm releases pinch and re-arms navigation
+  8. Held thumbs-up -> USE_SUGGESTION; calibrated wrist roll -> ROTATE_RIGHT
+- FastAPI smoke endpoints: root, status, prediction, voice commands
+- Python source syntax compilation
+
+NOT VERIFIED IN THIS PACKAGING ENVIRONMENT
+- Vite production bundle: the available node_modules snapshot contains Windows native Rolldown binaries, while this packaging environment is Linux; npm registry was unavailable to install the matching Linux binary. On the target Windows PC, run `npm install` then `npm run build`.
+- Physical webcam gesture accuracy: synthetic landmark tests cannot replace live webcam testing.
+- Android APK / Gradle build: the generated `frontend/android` directory was not part of the supplied source project. Run `frontend/setup-android.ps1` on Windows after installing Android Studio and the Android SDK to generate and sync it.
+
+IMPORTANT
+- Do not run backend/hand_detection.py while the React local camera is active; both would try to use the same camera.
+- This is a prototype and is not clinically validated or approved for diagnostic use.
